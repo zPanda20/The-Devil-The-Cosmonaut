@@ -274,7 +274,42 @@
     if (G.phase === 'handover') { Core.startHand(G); sel = []; message = ''; fx = { dealing: true }; return step(); }
   }
 
-  // The board is drawn at its real pixel width so labels stay readable on a phone.
+  /* ---------- deck boards: art, hole layout and pegs from crib-<deck>.js, loaded on demand ---------- */
+  var boardState = {};
+  function deckBoard() {
+    var id = T.deck(), B = window.CRIB_BOARDS && window.CRIB_BOARDS[id];
+    if (B) return B;
+    if (!boardState[id]) {
+      boardState[id] = 1;
+      var el = document.createElement('script'); el.src = 'crib-' + id + '.js';
+      el.onload = function () { render(); };
+      el.onerror = function () { boardState[id] = 2; };
+      document.head.appendChild(el);
+    }
+    return null;
+  }
+  function pegImg(B, lane, x, y, size, back) {
+    return '<image href="' + B.pegs[lane] + '" x="' + (x - size / 2).toFixed(1) + '" y="' + (y - size / 2).toFixed(1) + '" width="' + size.toFixed(1) + '" height="' + size.toFixed(1) + '"' + (back ? ' opacity="0.8"' : '') + '></image>';
+  }
+  // Illustrated board: one SVG in the art's own coordinates; pegs grow on small screens so they stay visible.
+  function artBoardSvg(B, cssW) {
+    var k = cssW / B.w, out = '<image href="' + B.board + '" x="0" y="0" width="' + B.w + '" height="' + B.h + '"></image>' + (B.overlay || '');
+    var r = Math.max(B.holeR, 1.6 / k), pegSize = Math.max(B.peg * 1.5, 19 / k);
+    ['A', 'B'].forEach(function (lane) {
+      var hs = B.holes[lane];
+      for (var i = 0; i < hs.length; i++) out += '<circle cx="' + hs[i][0] + '" cy="' + hs[i][1] + '" r="' + r.toFixed(1) + '" fill="rgba(0,0,0,0.6)" stroke="rgba(255,255,255,0.3)" stroke-width="' + (r * 0.35).toFixed(1) + '"></circle>';
+    });
+    // Lane A = you, lane B = Doc. Score 0 sits in a start slot; back peg in the other start slot until it moves.
+    [0, 1].forEach(function (seat) {
+      var lane = seat === 0 ? 'A' : 'B', hs = B.holes[lane];
+      var front = G.scores[seat] ? hs[G.scores[seat] + 1] : hs[1], back = G.back[seat] ? hs[G.back[seat] + 1] : hs[0];
+      out += pegImg(B, lane, back[0], back[1], pegSize, true) + pegImg(B, lane, front[0], front[1], pegSize, false);
+    });
+    $('cboard').setAttribute('viewBox', '0 0 ' + B.w + ' ' + B.h);
+    return out;
+  }
+
+  // The drawn board is laid out at its real pixel width so labels stay readable on a phone.
   function boardSvg(W) {
     var x0 = 36, x1 = W - 34, y = [16, 44], cols = ['var(--accent)', 'var(--muted)'], out = '';
     $('cboard').setAttribute('viewBox', '0 0 ' + W + ' 68');
@@ -284,8 +319,12 @@
       for (var n = 5; n <= 120; n += (W < 600 ? 15 : 5)) out += '<line x1="' + px(n) + '" y1="' + (y[r] - (n % 30 ? 4 : 8)) + '" x2="' + px(n) + '" y2="' + (y[r] + (n % 30 ? 4 : 8)) + '" stroke="var(--muted)" stroke-width="' + (n % 30 ? 1 : 2) + '" opacity="0.7"></line>';
       out += '<line x1="' + px(SKUNK) + '" y1="' + (y[r] - 9) + '" x2="' + px(SKUNK) + '" y2="' + (y[r] + 9) + '" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="2 2"></line>';
       out += '<text x="0" y="' + (y[r] + 4) + '">' + NAMES[r] + '</text>';
-      out += '<circle cx="' + px(G.back[r]) + '" cy="' + y[r] + '" r="5" fill="none" stroke="' + cols[r] + '" stroke-width="2"></circle>';
-      out += '<circle cx="' + px(G.scores[r]) + '" cy="' + y[r] + '" r="7" fill="' + cols[r] + '"></circle>';
+      var PB = window.CRIB_BOARDS && window.CRIB_BOARDS[T.deck()];
+      if (PB && PB.pegs) out += pegImg(PB, r ? 'B' : 'A', px(G.back[r]), y[r], 16, true) + pegImg(PB, r ? 'B' : 'A', px(G.scores[r]), y[r], 22, false);
+      else {
+        out += '<circle cx="' + px(G.back[r]) + '" cy="' + y[r] + '" r="5" fill="none" stroke="' + cols[r] + '" stroke-width="2"></circle>';
+        out += '<circle cx="' + px(G.scores[r]) + '" cy="' + y[r] + '" r="7" fill="' + cols[r] + '"></circle>';
+      }
       out += '<text x="' + (x1 + 7) + '" y="' + (y[r] + 4) + '" style="fill:var(--text)">' + G.scores[r] + '</text>';
     }
     out += '<text x="' + (px(SKUNK) - 16) + '" y="66">skunk</text><text x="' + (px(121) - 10) + '" y="66">121</text>';
@@ -352,9 +391,12 @@
     });
     firstPaint = false; fx = {};
 
-    var bw = Math.round(Math.min(980, $('cboard').parentNode.clientWidth - 32));
-    $('cboard').style.maxWidth = bw + 'px';
-    $('cboard').innerHTML = boardSvg(bw);
+    var bw = Math.round(Math.min(980, $('cboard').parentNode.clientWidth - 32)), DB = deckBoard();
+    // Art boards are tall, so on short screens they are capped in height and centred.
+    var artW = DB && DB.board ? Math.round(Math.min(bw, (window.innerHeight * (bw < 600 ? 0.24 : 0.28)) * DB.w / DB.h)) : 0;
+    $('cboard').style.maxWidth = (artW || bw) + 'px';
+    $('cboard').innerHTML = artW ? artBoardSvg(DB, artW) : boardSvg(bw);
+    $('cboard').setAttribute('aria-label', 'Cribbage board: You ' + G.scores[0] + ', Doc ' + G.scores[1]);
     $('hud').innerHTML = '<span>You <b>' + G.scores[0] + '</b></span><span>Doc <b>' + G.scores[1] + '</b></span><span>Hand <b>' + G.handNo + '</b> · ' + (G.dealer === 0 ? 'your deal' : "Doc's deal") + '</span>' + (G.best ? '<span>Best hand <b>' + G.best + '</b></span>' : '');
     var btn = $('btn-act');
     if (G.phase === 'discard' && !G.discarded[0]) { btn.hidden = false; btn.disabled = sel.length !== 2; btn.textContent = sel.length === 2 ? 'To the crib' : 'Choose 2 for the crib'; }

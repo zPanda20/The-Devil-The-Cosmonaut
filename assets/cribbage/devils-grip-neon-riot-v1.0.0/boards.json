@@ -1,0 +1,47 @@
+{
+  "neon_riot": {
+    "image": "assets/neon-riot-board.png",
+    "layout": "layouts/serpentine-neon-riot-v1.0.0.json",
+    "geometryVersion": "1.0.0",
+    "pegSet": {
+      "A": {
+        "file": "assets/peg-A.png",
+        "sourceCropPixels": [
+          28,
+          195,
+          694,
+          891
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          28,
+          28
+        ],
+        "alphaBoundsThreshold": 16,
+        "anchorMethod": "alpha bounding box centred on square"
+      },
+      "B": {
+        "file": "assets/peg-B.png",
+        "sourceCropPixels": [
+          753,
+          195,
+          1420,
+          891
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          28,
+          28
+        ],
+        "alphaBoundsThreshold": 16,
+        "anchorMethod": "alpha bounding box centred on square"
+      }
+    }
+  }
+}

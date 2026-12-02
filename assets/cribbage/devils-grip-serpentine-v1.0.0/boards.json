@@ -1,0 +1,43 @@
+{
+  "glitch_runner": {
+    "image": "assets/glitch-runner-board.png",
+    "layout": "layouts/serpentine-v1.0.0.json",
+    "geometryVersion": "1.0.0",
+    "pegSet": {
+      "A": {
+        "file": "assets/peg-A.png",
+        "sourceCropPixels": [
+          29,
+          9,
+          887,
+          865
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          28,
+          28
+        ]
+      },
+      "B": {
+        "file": "assets/peg-B.png",
+        "sourceCropPixels": [
+          888,
+          5,
+          1758,
+          869
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          28,
+          28
+        ]
+      }
+    }
+  }
+}

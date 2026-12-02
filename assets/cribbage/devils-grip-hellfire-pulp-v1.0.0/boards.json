@@ -1,0 +1,47 @@
+{
+  "hellfire_pulp": {
+    "image": "assets/hellfire-pulp-board.png",
+    "layout": "layouts/traditional-u-hellfire-pulp-v1.0.0.json",
+    "geometryVersion": "1.0.0",
+    "pegSet": {
+      "A": {
+        "file": "assets/peg-A.png",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          18,
+          18
+        ],
+        "sourceCropPixels": [
+          50,
+          215,
+          678,
+          906
+        ],
+        "alphaBoundsThreshold": 16,
+        "identity": "crimson skull"
+      },
+      "B": {
+        "file": "assets/peg-B.png",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          18,
+          18
+        ],
+        "sourceCropPixels": [
+          763,
+          239,
+          1390,
+          905
+        ],
+        "alphaBoundsThreshold": 16,
+        "identity": "ivory skull"
+      }
+    }
+  }
+}

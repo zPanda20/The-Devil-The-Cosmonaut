@@ -1,0 +1,48 @@
+{
+  "signal_orange": {
+    "image": "assets/signal-orange-board.png",
+    "scoringSurface": "assets/scoring-surface-v1.0.0.svg",
+    "layout": "layouts/traditional-u-signal-orange-v1.0.0.json",
+    "geometryVersion": "1.0.0",
+    "pegSet": {
+      "A": {
+        "file": "assets/peg-A.png",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          20,
+          20
+        ],
+        "sourceCropPixels": [
+          57,
+          55,
+          830,
+          831
+        ],
+        "alphaBoundsThreshold": 16,
+        "identity": "orange actuator"
+      },
+      "B": {
+        "file": "assets/peg-B.png",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          20,
+          20
+        ],
+        "sourceCropPixels": [
+          944,
+          54,
+          1717,
+          831
+        ],
+        "alphaBoundsThreshold": 16,
+        "identity": "teal actuator"
+      }
+    }
+  }
+}

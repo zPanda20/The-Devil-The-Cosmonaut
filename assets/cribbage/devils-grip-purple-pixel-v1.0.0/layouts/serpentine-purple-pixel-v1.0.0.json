@@ -1,0 +1,2369 @@
+{
+  "schemaVersion": 1,
+  "layoutId": "serpentine_v1",
+  "geometryVersion": "1.0.0",
+  "status": "first usable calibrated master",
+  "boardId": "purple_pixel",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "units": "normalized",
+    "referenceSize": [
+      1774,
+      887
+    ],
+    "normalization": "x = sourcePixelX / width; y = sourcePixelY / height",
+    "svgViewBox": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "preserveAspectRatio": "xMidYMid meet",
+    "holeRadiusPixels": 6,
+    "hitRadiusPixels": 14,
+    "pegBoundsPixels": [
+      28,
+      28
+    ]
+  },
+  "calibration": {
+    "method": "visual registration against original five lavender scoring bands; conservative rectangular safe areas",
+    "bands": [
+      {
+        "index": 1,
+        "safeRectPixels": [
+          220,
+          277,
+          1335,
+          62
+        ],
+        "centerY": 308,
+        "direction": "right"
+      },
+      {
+        "index": 2,
+        "safeRectPixels": [
+          220,
+          360,
+          1335,
+          72
+        ],
+        "centerY": 396,
+        "direction": "left"
+      },
+      {
+        "index": 3,
+        "safeRectPixels": [
+          220,
+          454,
+          1335,
+          72
+        ],
+        "centerY": 490,
+        "direction": "right"
+      },
+      {
+        "index": 4,
+        "safeRectPixels": [
+          220,
+          550,
+          1335,
+          72
+        ],
+        "centerY": 586,
+        "direction": "left"
+      },
+      {
+        "index": 5,
+        "safeRectPixels": [
+          220,
+          638,
+          1335,
+          66
+        ],
+        "centerY": 670,
+        "direction": "right"
+      }
+    ],
+    "laneOffsetsPixels": {
+      "A": -16,
+      "B": 16
+    },
+    "scoringXRangePixels": [
+      320,
+      1460
+    ],
+    "parkingXPixels": [
+      240,
+      285
+    ],
+    "finishXPixels": 1520,
+    "note": "Band turns connect score order only; decorative separators are not drilled. Other artwork requires registration before reusing this master."
+  },
+  "pegs": {
+    "A": {
+      "file": "assets/peg-A.png",
+      "sourceCropPixels": [
+        67,
+        31,
+        835,
+        862
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displaySizePixels": [
+        28,
+        28
+      ],
+      "alphaBoundsThreshold": 16,
+      "anchorMethod": "alpha bounding box centred on square",
+      "sourceAsset": "assets/purple-pixel-peg-pair-transparent-v1.png",
+      "resampling": "nearest-neighbor",
+      "identity": "raspberry rook"
+    },
+    "B": {
+      "file": "assets/peg-B.png",
+      "sourceCropPixels": [
+        940,
+        19,
+        1685,
+        862
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displaySizePixels": [
+        28,
+        28
+      ],
+      "alphaBoundsThreshold": 16,
+      "anchorMethod": "alpha bounding box centred on square",
+      "sourceAsset": "assets/purple-pixel-peg-pair-transparent-v1.png",
+      "resampling": "nearest-neighbor",
+      "identity": "purple royal knight"
+    }
+  },
+  "holes": [
+    {
+      "id": "A-start-1",
+      "lane": "A",
+      "type": "start",
+      "score": 0,
+      "parkingIndex": 1,
+      "band": 1,
+      "x": 0.13528748590755355,
+      "y": 0.32919954904171367
+    },
+    {
+      "id": "A-start-2",
+      "lane": "A",
+      "type": "start",
+      "score": 0,
+      "parkingIndex": 2,
+      "band": 1,
+      "x": 0.16065388951521983,
+      "y": 0.32919954904171367
+    },
+    {
+      "id": "A-001",
+      "lane": "A",
+      "type": "scoring",
+      "score": 1,
+      "band": 1,
+      "x": 0.180383314543,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-002",
+      "lane": "A",
+      "type": "scoring",
+      "score": 2,
+      "band": 1,
+      "x": 0.208323121416,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-003",
+      "lane": "A",
+      "type": "scoring",
+      "score": 3,
+      "band": 1,
+      "x": 0.236262928288,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-004",
+      "lane": "A",
+      "type": "scoring",
+      "score": 4,
+      "band": 1,
+      "x": 0.26420273516,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-005",
+      "lane": "A",
+      "type": "scoring",
+      "score": 5,
+      "band": 1,
+      "x": 0.292142542032,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-006",
+      "lane": "A",
+      "type": "scoring",
+      "score": 6,
+      "band": 1,
+      "x": 0.320082348904,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-007",
+      "lane": "A",
+      "type": "scoring",
+      "score": 7,
+      "band": 1,
+      "x": 0.348022155777,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-008",
+      "lane": "A",
+      "type": "scoring",
+      "score": 8,
+      "band": 1,
+      "x": 0.375961962649,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-009",
+      "lane": "A",
+      "type": "scoring",
+      "score": 9,
+      "band": 1,
+      "x": 0.403901769521,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-010",
+      "lane": "A",
+      "type": "scoring",
+      "score": 10,
+      "band": 1,
+      "x": 0.431841576393,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-011",
+      "lane": "A",
+      "type": "scoring",
+      "score": 11,
+      "band": 1,
+      "x": 0.459781383266,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-012",
+      "lane": "A",
+      "type": "scoring",
+      "score": 12,
+      "band": 1,
+      "x": 0.487721190138,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-013",
+      "lane": "A",
+      "type": "scoring",
+      "score": 13,
+      "band": 1,
+      "x": 0.51566099701,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-014",
+      "lane": "A",
+      "type": "scoring",
+      "score": 14,
+      "band": 1,
+      "x": 0.543600803882,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-015",
+      "lane": "A",
+      "type": "scoring",
+      "score": 15,
+      "band": 1,
+      "x": 0.571540610754,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-016",
+      "lane": "A",
+      "type": "scoring",
+      "score": 16,
+      "band": 1,
+      "x": 0.599480417627,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-017",
+      "lane": "A",
+      "type": "scoring",
+      "score": 17,
+      "band": 1,
+      "x": 0.627420224499,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-018",
+      "lane": "A",
+      "type": "scoring",
+      "score": 18,
+      "band": 1,
+      "x": 0.655360031371,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-019",
+      "lane": "A",
+      "type": "scoring",
+      "score": 19,
+      "band": 1,
+      "x": 0.683299838243,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-020",
+      "lane": "A",
+      "type": "scoring",
+      "score": 20,
+      "band": 1,
+      "x": 0.711239645115,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-021",
+      "lane": "A",
+      "type": "scoring",
+      "score": 21,
+      "band": 1,
+      "x": 0.739179451988,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-022",
+      "lane": "A",
+      "type": "scoring",
+      "score": 22,
+      "band": 1,
+      "x": 0.76711925886,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-023",
+      "lane": "A",
+      "type": "scoring",
+      "score": 23,
+      "band": 1,
+      "x": 0.795059065732,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-024",
+      "lane": "A",
+      "type": "scoring",
+      "score": 24,
+      "band": 1,
+      "x": 0.822998872604,
+      "y": 0.329199549042
+    },
+    {
+      "id": "A-025",
+      "lane": "A",
+      "type": "scoring",
+      "score": 25,
+      "band": 2,
+      "x": 0.822998872604,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-026",
+      "lane": "A",
+      "type": "scoring",
+      "score": 26,
+      "band": 2,
+      "x": 0.795059065732,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-027",
+      "lane": "A",
+      "type": "scoring",
+      "score": 27,
+      "band": 2,
+      "x": 0.76711925886,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-028",
+      "lane": "A",
+      "type": "scoring",
+      "score": 28,
+      "band": 2,
+      "x": 0.739179451988,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-029",
+      "lane": "A",
+      "type": "scoring",
+      "score": 29,
+      "band": 2,
+      "x": 0.711239645115,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-030",
+      "lane": "A",
+      "type": "scoring",
+      "score": 30,
+      "band": 2,
+      "x": 0.683299838243,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-031",
+      "lane": "A",
+      "type": "scoring",
+      "score": 31,
+      "band": 2,
+      "x": 0.655360031371,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-032",
+      "lane": "A",
+      "type": "scoring",
+      "score": 32,
+      "band": 2,
+      "x": 0.627420224499,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-033",
+      "lane": "A",
+      "type": "scoring",
+      "score": 33,
+      "band": 2,
+      "x": 0.599480417627,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-034",
+      "lane": "A",
+      "type": "scoring",
+      "score": 34,
+      "band": 2,
+      "x": 0.571540610754,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-035",
+      "lane": "A",
+      "type": "scoring",
+      "score": 35,
+      "band": 2,
+      "x": 0.543600803882,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-036",
+      "lane": "A",
+      "type": "scoring",
+      "score": 36,
+      "band": 2,
+      "x": 0.51566099701,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-037",
+      "lane": "A",
+      "type": "scoring",
+      "score": 37,
+      "band": 2,
+      "x": 0.487721190138,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-038",
+      "lane": "A",
+      "type": "scoring",
+      "score": 38,
+      "band": 2,
+      "x": 0.459781383266,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-039",
+      "lane": "A",
+      "type": "scoring",
+      "score": 39,
+      "band": 2,
+      "x": 0.431841576393,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-040",
+      "lane": "A",
+      "type": "scoring",
+      "score": 40,
+      "band": 2,
+      "x": 0.403901769521,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-041",
+      "lane": "A",
+      "type": "scoring",
+      "score": 41,
+      "band": 2,
+      "x": 0.375961962649,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-042",
+      "lane": "A",
+      "type": "scoring",
+      "score": 42,
+      "band": 2,
+      "x": 0.348022155777,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-043",
+      "lane": "A",
+      "type": "scoring",
+      "score": 43,
+      "band": 2,
+      "x": 0.320082348904,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-044",
+      "lane": "A",
+      "type": "scoring",
+      "score": 44,
+      "band": 2,
+      "x": 0.292142542032,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-045",
+      "lane": "A",
+      "type": "scoring",
+      "score": 45,
+      "band": 2,
+      "x": 0.26420273516,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-046",
+      "lane": "A",
+      "type": "scoring",
+      "score": 46,
+      "band": 2,
+      "x": 0.236262928288,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-047",
+      "lane": "A",
+      "type": "scoring",
+      "score": 47,
+      "band": 2,
+      "x": 0.208323121416,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-048",
+      "lane": "A",
+      "type": "scoring",
+      "score": 48,
+      "band": 2,
+      "x": 0.180383314543,
+      "y": 0.428410372041
+    },
+    {
+      "id": "A-049",
+      "lane": "A",
+      "type": "scoring",
+      "score": 49,
+      "band": 3,
+      "x": 0.180383314543,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-050",
+      "lane": "A",
+      "type": "scoring",
+      "score": 50,
+      "band": 3,
+      "x": 0.208323121416,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-051",
+      "lane": "A",
+      "type": "scoring",
+      "score": 51,
+      "band": 3,
+      "x": 0.236262928288,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-052",
+      "lane": "A",
+      "type": "scoring",
+      "score": 52,
+      "band": 3,
+      "x": 0.26420273516,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-053",
+      "lane": "A",
+      "type": "scoring",
+      "score": 53,
+      "band": 3,
+      "x": 0.292142542032,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-054",
+      "lane": "A",
+      "type": "scoring",
+      "score": 54,
+      "band": 3,
+      "x": 0.320082348904,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-055",
+      "lane": "A",
+      "type": "scoring",
+      "score": 55,
+      "band": 3,
+      "x": 0.348022155777,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-056",
+      "lane": "A",
+      "type": "scoring",
+      "score": 56,
+      "band": 3,
+      "x": 0.375961962649,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-057",
+      "lane": "A",
+      "type": "scoring",
+      "score": 57,
+      "band": 3,
+      "x": 0.403901769521,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-058",
+      "lane": "A",
+      "type": "scoring",
+      "score": 58,
+      "band": 3,
+      "x": 0.431841576393,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-059",
+      "lane": "A",
+      "type": "scoring",
+      "score": 59,
+      "band": 3,
+      "x": 0.459781383266,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-060",
+      "lane": "A",
+      "type": "scoring",
+      "score": 60,
+      "band": 3,
+      "x": 0.487721190138,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-061",
+      "lane": "A",
+      "type": "scoring",
+      "score": 61,
+      "band": 3,
+      "x": 0.51566099701,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-062",
+      "lane": "A",
+      "type": "scoring",
+      "score": 62,
+      "band": 3,
+      "x": 0.543600803882,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-063",
+      "lane": "A",
+      "type": "scoring",
+      "score": 63,
+      "band": 3,
+      "x": 0.571540610754,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-064",
+      "lane": "A",
+      "type": "scoring",
+      "score": 64,
+      "band": 3,
+      "x": 0.599480417627,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-065",
+      "lane": "A",
+      "type": "scoring",
+      "score": 65,
+      "band": 3,
+      "x": 0.627420224499,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-066",
+      "lane": "A",
+      "type": "scoring",
+      "score": 66,
+      "band": 3,
+      "x": 0.655360031371,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-067",
+      "lane": "A",
+      "type": "scoring",
+      "score": 67,
+      "band": 3,
+      "x": 0.683299838243,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-068",
+      "lane": "A",
+      "type": "scoring",
+      "score": 68,
+      "band": 3,
+      "x": 0.711239645115,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-069",
+      "lane": "A",
+      "type": "scoring",
+      "score": 69,
+      "band": 3,
+      "x": 0.739179451988,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-070",
+      "lane": "A",
+      "type": "scoring",
+      "score": 70,
+      "band": 3,
+      "x": 0.76711925886,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-071",
+      "lane": "A",
+      "type": "scoring",
+      "score": 71,
+      "band": 3,
+      "x": 0.795059065732,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-072",
+      "lane": "A",
+      "type": "scoring",
+      "score": 72,
+      "band": 3,
+      "x": 0.822998872604,
+      "y": 0.534385569335
+    },
+    {
+      "id": "A-073",
+      "lane": "A",
+      "type": "scoring",
+      "score": 73,
+      "band": 4,
+      "x": 0.822998872604,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-074",
+      "lane": "A",
+      "type": "scoring",
+      "score": 74,
+      "band": 4,
+      "x": 0.795059065732,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-075",
+      "lane": "A",
+      "type": "scoring",
+      "score": 75,
+      "band": 4,
+      "x": 0.76711925886,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-076",
+      "lane": "A",
+      "type": "scoring",
+      "score": 76,
+      "band": 4,
+      "x": 0.739179451988,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-077",
+      "lane": "A",
+      "type": "scoring",
+      "score": 77,
+      "band": 4,
+      "x": 0.711239645115,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-078",
+      "lane": "A",
+      "type": "scoring",
+      "score": 78,
+      "band": 4,
+      "x": 0.683299838243,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-079",
+      "lane": "A",
+      "type": "scoring",
+      "score": 79,
+      "band": 4,
+      "x": 0.655360031371,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-080",
+      "lane": "A",
+      "type": "scoring",
+      "score": 80,
+      "band": 4,
+      "x": 0.627420224499,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-081",
+      "lane": "A",
+      "type": "scoring",
+      "score": 81,
+      "band": 4,
+      "x": 0.599480417627,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-082",
+      "lane": "A",
+      "type": "scoring",
+      "score": 82,
+      "band": 4,
+      "x": 0.571540610754,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-083",
+      "lane": "A",
+      "type": "scoring",
+      "score": 83,
+      "band": 4,
+      "x": 0.543600803882,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-084",
+      "lane": "A",
+      "type": "scoring",
+      "score": 84,
+      "band": 4,
+      "x": 0.51566099701,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-085",
+      "lane": "A",
+      "type": "scoring",
+      "score": 85,
+      "band": 4,
+      "x": 0.487721190138,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-086",
+      "lane": "A",
+      "type": "scoring",
+      "score": 86,
+      "band": 4,
+      "x": 0.459781383266,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-087",
+      "lane": "A",
+      "type": "scoring",
+      "score": 87,
+      "band": 4,
+      "x": 0.431841576393,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-088",
+      "lane": "A",
+      "type": "scoring",
+      "score": 88,
+      "band": 4,
+      "x": 0.403901769521,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-089",
+      "lane": "A",
+      "type": "scoring",
+      "score": 89,
+      "band": 4,
+      "x": 0.375961962649,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-090",
+      "lane": "A",
+      "type": "scoring",
+      "score": 90,
+      "band": 4,
+      "x": 0.348022155777,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-091",
+      "lane": "A",
+      "type": "scoring",
+      "score": 91,
+      "band": 4,
+      "x": 0.320082348904,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-092",
+      "lane": "A",
+      "type": "scoring",
+      "score": 92,
+      "band": 4,
+      "x": 0.292142542032,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-093",
+      "lane": "A",
+      "type": "scoring",
+      "score": 93,
+      "band": 4,
+      "x": 0.26420273516,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-094",
+      "lane": "A",
+      "type": "scoring",
+      "score": 94,
+      "band": 4,
+      "x": 0.236262928288,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-095",
+      "lane": "A",
+      "type": "scoring",
+      "score": 95,
+      "band": 4,
+      "x": 0.208323121416,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-096",
+      "lane": "A",
+      "type": "scoring",
+      "score": 96,
+      "band": 4,
+      "x": 0.180383314543,
+      "y": 0.642615558061
+    },
+    {
+      "id": "A-097",
+      "lane": "A",
+      "type": "scoring",
+      "score": 97,
+      "band": 5,
+      "x": 0.180383314543,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-098",
+      "lane": "A",
+      "type": "scoring",
+      "score": 98,
+      "band": 5,
+      "x": 0.208323121416,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-099",
+      "lane": "A",
+      "type": "scoring",
+      "score": 99,
+      "band": 5,
+      "x": 0.236262928288,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-100",
+      "lane": "A",
+      "type": "scoring",
+      "score": 100,
+      "band": 5,
+      "x": 0.26420273516,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-101",
+      "lane": "A",
+      "type": "scoring",
+      "score": 101,
+      "band": 5,
+      "x": 0.292142542032,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-102",
+      "lane": "A",
+      "type": "scoring",
+      "score": 102,
+      "band": 5,
+      "x": 0.320082348904,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-103",
+      "lane": "A",
+      "type": "scoring",
+      "score": 103,
+      "band": 5,
+      "x": 0.348022155777,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-104",
+      "lane": "A",
+      "type": "scoring",
+      "score": 104,
+      "band": 5,
+      "x": 0.375961962649,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-105",
+      "lane": "A",
+      "type": "scoring",
+      "score": 105,
+      "band": 5,
+      "x": 0.403901769521,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-106",
+      "lane": "A",
+      "type": "scoring",
+      "score": 106,
+      "band": 5,
+      "x": 0.431841576393,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-107",
+      "lane": "A",
+      "type": "scoring",
+      "score": 107,
+      "band": 5,
+      "x": 0.459781383266,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-108",
+      "lane": "A",
+      "type": "scoring",
+      "score": 108,
+      "band": 5,
+      "x": 0.487721190138,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-109",
+      "lane": "A",
+      "type": "scoring",
+      "score": 109,
+      "band": 5,
+      "x": 0.51566099701,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-110",
+      "lane": "A",
+      "type": "scoring",
+      "score": 110,
+      "band": 5,
+      "x": 0.543600803882,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-111",
+      "lane": "A",
+      "type": "scoring",
+      "score": 111,
+      "band": 5,
+      "x": 0.571540610754,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-112",
+      "lane": "A",
+      "type": "scoring",
+      "score": 112,
+      "band": 5,
+      "x": 0.599480417627,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-113",
+      "lane": "A",
+      "type": "scoring",
+      "score": 113,
+      "band": 5,
+      "x": 0.627420224499,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-114",
+      "lane": "A",
+      "type": "scoring",
+      "score": 114,
+      "band": 5,
+      "x": 0.655360031371,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-115",
+      "lane": "A",
+      "type": "scoring",
+      "score": 115,
+      "band": 5,
+      "x": 0.683299838243,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-116",
+      "lane": "A",
+      "type": "scoring",
+      "score": 116,
+      "band": 5,
+      "x": 0.711239645115,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-117",
+      "lane": "A",
+      "type": "scoring",
+      "score": 117,
+      "band": 5,
+      "x": 0.739179451988,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-118",
+      "lane": "A",
+      "type": "scoring",
+      "score": 118,
+      "band": 5,
+      "x": 0.76711925886,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-119",
+      "lane": "A",
+      "type": "scoring",
+      "score": 119,
+      "band": 5,
+      "x": 0.795059065732,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-120",
+      "lane": "A",
+      "type": "scoring",
+      "score": 120,
+      "band": 5,
+      "x": 0.822998872604,
+      "y": 0.737316798196
+    },
+    {
+      "id": "A-121",
+      "lane": "A",
+      "type": "finish",
+      "score": 121,
+      "band": 5,
+      "x": 0.8568207440811725,
+      "y": 0.7373167981961668
+    },
+    {
+      "id": "B-start-1",
+      "lane": "B",
+      "type": "start",
+      "score": 0,
+      "parkingIndex": 1,
+      "band": 1,
+      "x": 0.13528748590755355,
+      "y": 0.3652762119503946
+    },
+    {
+      "id": "B-start-2",
+      "lane": "B",
+      "type": "start",
+      "score": 0,
+      "parkingIndex": 2,
+      "band": 1,
+      "x": 0.16065388951521983,
+      "y": 0.3652762119503946
+    },
+    {
+      "id": "B-001",
+      "lane": "B",
+      "type": "scoring",
+      "score": 1,
+      "band": 1,
+      "x": 0.180383314543,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-002",
+      "lane": "B",
+      "type": "scoring",
+      "score": 2,
+      "band": 1,
+      "x": 0.208323121416,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-003",
+      "lane": "B",
+      "type": "scoring",
+      "score": 3,
+      "band": 1,
+      "x": 0.236262928288,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-004",
+      "lane": "B",
+      "type": "scoring",
+      "score": 4,
+      "band": 1,
+      "x": 0.26420273516,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-005",
+      "lane": "B",
+      "type": "scoring",
+      "score": 5,
+      "band": 1,
+      "x": 0.292142542032,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-006",
+      "lane": "B",
+      "type": "scoring",
+      "score": 6,
+      "band": 1,
+      "x": 0.320082348904,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-007",
+      "lane": "B",
+      "type": "scoring",
+      "score": 7,
+      "band": 1,
+      "x": 0.348022155777,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-008",
+      "lane": "B",
+      "type": "scoring",
+      "score": 8,
+      "band": 1,
+      "x": 0.375961962649,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-009",
+      "lane": "B",
+      "type": "scoring",
+      "score": 9,
+      "band": 1,
+      "x": 0.403901769521,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-010",
+      "lane": "B",
+      "type": "scoring",
+      "score": 10,
+      "band": 1,
+      "x": 0.431841576393,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-011",
+      "lane": "B",
+      "type": "scoring",
+      "score": 11,
+      "band": 1,
+      "x": 0.459781383266,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-012",
+      "lane": "B",
+      "type": "scoring",
+      "score": 12,
+      "band": 1,
+      "x": 0.487721190138,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-013",
+      "lane": "B",
+      "type": "scoring",
+      "score": 13,
+      "band": 1,
+      "x": 0.51566099701,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-014",
+      "lane": "B",
+      "type": "scoring",
+      "score": 14,
+      "band": 1,
+      "x": 0.543600803882,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-015",
+      "lane": "B",
+      "type": "scoring",
+      "score": 15,
+      "band": 1,
+      "x": 0.571540610754,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-016",
+      "lane": "B",
+      "type": "scoring",
+      "score": 16,
+      "band": 1,
+      "x": 0.599480417627,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-017",
+      "lane": "B",
+      "type": "scoring",
+      "score": 17,
+      "band": 1,
+      "x": 0.627420224499,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-018",
+      "lane": "B",
+      "type": "scoring",
+      "score": 18,
+      "band": 1,
+      "x": 0.655360031371,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-019",
+      "lane": "B",
+      "type": "scoring",
+      "score": 19,
+      "band": 1,
+      "x": 0.683299838243,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-020",
+      "lane": "B",
+      "type": "scoring",
+      "score": 20,
+      "band": 1,
+      "x": 0.711239645115,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-021",
+      "lane": "B",
+      "type": "scoring",
+      "score": 21,
+      "band": 1,
+      "x": 0.739179451988,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-022",
+      "lane": "B",
+      "type": "scoring",
+      "score": 22,
+      "band": 1,
+      "x": 0.76711925886,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-023",
+      "lane": "B",
+      "type": "scoring",
+      "score": 23,
+      "band": 1,
+      "x": 0.795059065732,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-024",
+      "lane": "B",
+      "type": "scoring",
+      "score": 24,
+      "band": 1,
+      "x": 0.822998872604,
+      "y": 0.36527621195
+    },
+    {
+      "id": "B-025",
+      "lane": "B",
+      "type": "scoring",
+      "score": 25,
+      "band": 2,
+      "x": 0.822998872604,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-026",
+      "lane": "B",
+      "type": "scoring",
+      "score": 26,
+      "band": 2,
+      "x": 0.795059065732,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-027",
+      "lane": "B",
+      "type": "scoring",
+      "score": 27,
+      "band": 2,
+      "x": 0.76711925886,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-028",
+      "lane": "B",
+      "type": "scoring",
+      "score": 28,
+      "band": 2,
+      "x": 0.739179451988,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-029",
+      "lane": "B",
+      "type": "scoring",
+      "score": 29,
+      "band": 2,
+      "x": 0.711239645115,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-030",
+      "lane": "B",
+      "type": "scoring",
+      "score": 30,
+      "band": 2,
+      "x": 0.683299838243,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-031",
+      "lane": "B",
+      "type": "scoring",
+      "score": 31,
+      "band": 2,
+      "x": 0.655360031371,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-032",
+      "lane": "B",
+      "type": "scoring",
+      "score": 32,
+      "band": 2,
+      "x": 0.627420224499,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-033",
+      "lane": "B",
+      "type": "scoring",
+      "score": 33,
+      "band": 2,
+      "x": 0.599480417627,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-034",
+      "lane": "B",
+      "type": "scoring",
+      "score": 34,
+      "band": 2,
+      "x": 0.571540610754,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-035",
+      "lane": "B",
+      "type": "scoring",
+      "score": 35,
+      "band": 2,
+      "x": 0.543600803882,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-036",
+      "lane": "B",
+      "type": "scoring",
+      "score": 36,
+      "band": 2,
+      "x": 0.51566099701,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-037",
+      "lane": "B",
+      "type": "scoring",
+      "score": 37,
+      "band": 2,
+      "x": 0.487721190138,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-038",
+      "lane": "B",
+      "type": "scoring",
+      "score": 38,
+      "band": 2,
+      "x": 0.459781383266,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-039",
+      "lane": "B",
+      "type": "scoring",
+      "score": 39,
+      "band": 2,
+      "x": 0.431841576393,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-040",
+      "lane": "B",
+      "type": "scoring",
+      "score": 40,
+      "band": 2,
+      "x": 0.403901769521,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-041",
+      "lane": "B",
+      "type": "scoring",
+      "score": 41,
+      "band": 2,
+      "x": 0.375961962649,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-042",
+      "lane": "B",
+      "type": "scoring",
+      "score": 42,
+      "band": 2,
+      "x": 0.348022155777,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-043",
+      "lane": "B",
+      "type": "scoring",
+      "score": 43,
+      "band": 2,
+      "x": 0.320082348904,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-044",
+      "lane": "B",
+      "type": "scoring",
+      "score": 44,
+      "band": 2,
+      "x": 0.292142542032,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-045",
+      "lane": "B",
+      "type": "scoring",
+      "score": 45,
+      "band": 2,
+      "x": 0.26420273516,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-046",
+      "lane": "B",
+      "type": "scoring",
+      "score": 46,
+      "band": 2,
+      "x": 0.236262928288,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-047",
+      "lane": "B",
+      "type": "scoring",
+      "score": 47,
+      "band": 2,
+      "x": 0.208323121416,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-048",
+      "lane": "B",
+      "type": "scoring",
+      "score": 48,
+      "band": 2,
+      "x": 0.180383314543,
+      "y": 0.464487034949
+    },
+    {
+      "id": "B-049",
+      "lane": "B",
+      "type": "scoring",
+      "score": 49,
+      "band": 3,
+      "x": 0.180383314543,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-050",
+      "lane": "B",
+      "type": "scoring",
+      "score": 50,
+      "band": 3,
+      "x": 0.208323121416,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-051",
+      "lane": "B",
+      "type": "scoring",
+      "score": 51,
+      "band": 3,
+      "x": 0.236262928288,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-052",
+      "lane": "B",
+      "type": "scoring",
+      "score": 52,
+      "band": 3,
+      "x": 0.26420273516,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-053",
+      "lane": "B",
+      "type": "scoring",
+      "score": 53,
+      "band": 3,
+      "x": 0.292142542032,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-054",
+      "lane": "B",
+      "type": "scoring",
+      "score": 54,
+      "band": 3,
+      "x": 0.320082348904,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-055",
+      "lane": "B",
+      "type": "scoring",
+      "score": 55,
+      "band": 3,
+      "x": 0.348022155777,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-056",
+      "lane": "B",
+      "type": "scoring",
+      "score": 56,
+      "band": 3,
+      "x": 0.375961962649,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-057",
+      "lane": "B",
+      "type": "scoring",
+      "score": 57,
+      "band": 3,
+      "x": 0.403901769521,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-058",
+      "lane": "B",
+      "type": "scoring",
+      "score": 58,
+      "band": 3,
+      "x": 0.431841576393,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-059",
+      "lane": "B",
+      "type": "scoring",
+      "score": 59,
+      "band": 3,
+      "x": 0.459781383266,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-060",
+      "lane": "B",
+      "type": "scoring",
+      "score": 60,
+      "band": 3,
+      "x": 0.487721190138,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-061",
+      "lane": "B",
+      "type": "scoring",
+      "score": 61,
+      "band": 3,
+      "x": 0.51566099701,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-062",
+      "lane": "B",
+      "type": "scoring",
+      "score": 62,
+      "band": 3,
+      "x": 0.543600803882,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-063",
+      "lane": "B",
+      "type": "scoring",
+      "score": 63,
+      "band": 3,
+      "x": 0.571540610754,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-064",
+      "lane": "B",
+      "type": "scoring",
+      "score": 64,
+      "band": 3,
+      "x": 0.599480417627,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-065",
+      "lane": "B",
+      "type": "scoring",
+      "score": 65,
+      "band": 3,
+      "x": 0.627420224499,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-066",
+      "lane": "B",
+      "type": "scoring",
+      "score": 66,
+      "band": 3,
+      "x": 0.655360031371,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-067",
+      "lane": "B",
+      "type": "scoring",
+      "score": 67,
+      "band": 3,
+      "x": 0.683299838243,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-068",
+      "lane": "B",
+      "type": "scoring",
+      "score": 68,
+      "band": 3,
+      "x": 0.711239645115,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-069",
+      "lane": "B",
+      "type": "scoring",
+      "score": 69,
+      "band": 3,
+      "x": 0.739179451988,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-070",
+      "lane": "B",
+      "type": "scoring",
+      "score": 70,
+      "band": 3,
+      "x": 0.76711925886,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-071",
+      "lane": "B",
+      "type": "scoring",
+      "score": 71,
+      "band": 3,
+      "x": 0.795059065732,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-072",
+      "lane": "B",
+      "type": "scoring",
+      "score": 72,
+      "band": 3,
+      "x": 0.822998872604,
+      "y": 0.570462232244
+    },
+    {
+      "id": "B-073",
+      "lane": "B",
+      "type": "scoring",
+      "score": 73,
+      "band": 4,
+      "x": 0.822998872604,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-074",
+      "lane": "B",
+      "type": "scoring",
+      "score": 74,
+      "band": 4,
+      "x": 0.795059065732,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-075",
+      "lane": "B",
+      "type": "scoring",
+      "score": 75,
+      "band": 4,
+      "x": 0.76711925886,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-076",
+      "lane": "B",
+      "type": "scoring",
+      "score": 76,
+      "band": 4,
+      "x": 0.739179451988,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-077",
+      "lane": "B",
+      "type": "scoring",
+      "score": 77,
+      "band": 4,
+      "x": 0.711239645115,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-078",
+      "lane": "B",
+      "type": "scoring",
+      "score": 78,
+      "band": 4,
+      "x": 0.683299838243,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-079",
+      "lane": "B",
+      "type": "scoring",
+      "score": 79,
+      "band": 4,
+      "x": 0.655360031371,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-080",
+      "lane": "B",
+      "type": "scoring",
+      "score": 80,
+      "band": 4,
+      "x": 0.627420224499,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-081",
+      "lane": "B",
+      "type": "scoring",
+      "score": 81,
+      "band": 4,
+      "x": 0.599480417627,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-082",
+      "lane": "B",
+      "type": "scoring",
+      "score": 82,
+      "band": 4,
+      "x": 0.571540610754,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-083",
+      "lane": "B",
+      "type": "scoring",
+      "score": 83,
+      "band": 4,
+      "x": 0.543600803882,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-084",
+      "lane": "B",
+      "type": "scoring",
+      "score": 84,
+      "band": 4,
+      "x": 0.51566099701,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-085",
+      "lane": "B",
+      "type": "scoring",
+      "score": 85,
+      "band": 4,
+      "x": 0.487721190138,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-086",
+      "lane": "B",
+      "type": "scoring",
+      "score": 86,
+      "band": 4,
+      "x": 0.459781383266,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-087",
+      "lane": "B",
+      "type": "scoring",
+      "score": 87,
+      "band": 4,
+      "x": 0.431841576393,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-088",
+      "lane": "B",
+      "type": "scoring",
+      "score": 88,
+      "band": 4,
+      "x": 0.403901769521,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-089",
+      "lane": "B",
+      "type": "scoring",
+      "score": 89,
+      "band": 4,
+      "x": 0.375961962649,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-090",
+      "lane": "B",
+      "type": "scoring",
+      "score": 90,
+      "band": 4,
+      "x": 0.348022155777,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-091",
+      "lane": "B",
+      "type": "scoring",
+      "score": 91,
+      "band": 4,
+      "x": 0.320082348904,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-092",
+      "lane": "B",
+      "type": "scoring",
+      "score": 92,
+      "band": 4,
+      "x": 0.292142542032,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-093",
+      "lane": "B",
+      "type": "scoring",
+      "score": 93,
+      "band": 4,
+      "x": 0.26420273516,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-094",
+      "lane": "B",
+      "type": "scoring",
+      "score": 94,
+      "band": 4,
+      "x": 0.236262928288,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-095",
+      "lane": "B",
+      "type": "scoring",
+      "score": 95,
+      "band": 4,
+      "x": 0.208323121416,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-096",
+      "lane": "B",
+      "type": "scoring",
+      "score": 96,
+      "band": 4,
+      "x": 0.180383314543,
+      "y": 0.67869222097
+    },
+    {
+      "id": "B-097",
+      "lane": "B",
+      "type": "scoring",
+      "score": 97,
+      "band": 5,
+      "x": 0.180383314543,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-098",
+      "lane": "B",
+      "type": "scoring",
+      "score": 98,
+      "band": 5,
+      "x": 0.208323121416,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-099",
+      "lane": "B",
+      "type": "scoring",
+      "score": 99,
+      "band": 5,
+      "x": 0.236262928288,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-100",
+      "lane": "B",
+      "type": "scoring",
+      "score": 100,
+      "band": 5,
+      "x": 0.26420273516,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-101",
+      "lane": "B",
+      "type": "scoring",
+      "score": 101,
+      "band": 5,
+      "x": 0.292142542032,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-102",
+      "lane": "B",
+      "type": "scoring",
+      "score": 102,
+      "band": 5,
+      "x": 0.320082348904,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-103",
+      "lane": "B",
+      "type": "scoring",
+      "score": 103,
+      "band": 5,
+      "x": 0.348022155777,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-104",
+      "lane": "B",
+      "type": "scoring",
+      "score": 104,
+      "band": 5,
+      "x": 0.375961962649,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-105",
+      "lane": "B",
+      "type": "scoring",
+      "score": 105,
+      "band": 5,
+      "x": 0.403901769521,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-106",
+      "lane": "B",
+      "type": "scoring",
+      "score": 106,
+      "band": 5,
+      "x": 0.431841576393,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-107",
+      "lane": "B",
+      "type": "scoring",
+      "score": 107,
+      "band": 5,
+      "x": 0.459781383266,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-108",
+      "lane": "B",
+      "type": "scoring",
+      "score": 108,
+      "band": 5,
+      "x": 0.487721190138,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-109",
+      "lane": "B",
+      "type": "scoring",
+      "score": 109,
+      "band": 5,
+      "x": 0.51566099701,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-110",
+      "lane": "B",
+      "type": "scoring",
+      "score": 110,
+      "band": 5,
+      "x": 0.543600803882,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-111",
+      "lane": "B",
+      "type": "scoring",
+      "score": 111,
+      "band": 5,
+      "x": 0.571540610754,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-112",
+      "lane": "B",
+      "type": "scoring",
+      "score": 112,
+      "band": 5,
+      "x": 0.599480417627,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-113",
+      "lane": "B",
+      "type": "scoring",
+      "score": 113,
+      "band": 5,
+      "x": 0.627420224499,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-114",
+      "lane": "B",
+      "type": "scoring",
+      "score": 114,
+      "band": 5,
+      "x": 0.655360031371,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-115",
+      "lane": "B",
+      "type": "scoring",
+      "score": 115,
+      "band": 5,
+      "x": 0.683299838243,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-116",
+      "lane": "B",
+      "type": "scoring",
+      "score": 116,
+      "band": 5,
+      "x": 0.711239645115,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-117",
+      "lane": "B",
+      "type": "scoring",
+      "score": 117,
+      "band": 5,
+      "x": 0.739179451988,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-118",
+      "lane": "B",
+      "type": "scoring",
+      "score": 118,
+      "band": 5,
+      "x": 0.76711925886,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-119",
+      "lane": "B",
+      "type": "scoring",
+      "score": 119,
+      "band": 5,
+      "x": 0.795059065732,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-120",
+      "lane": "B",
+      "type": "scoring",
+      "score": 120,
+      "band": 5,
+      "x": 0.822998872604,
+      "y": 0.773393461105
+    },
+    {
+      "id": "B-121",
+      "lane": "B",
+      "type": "finish",
+      "score": 121,
+      "band": 5,
+      "x": 0.8568207440811725,
+      "y": 0.7733934611048479
+    }
+  ]
+}

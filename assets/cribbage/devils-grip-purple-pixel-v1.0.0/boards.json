@@ -1,0 +1,53 @@
+{
+  "purple_pixel": {
+    "image": "assets/purple-pixel-board.png",
+    "layout": "layouts/serpentine-purple-pixel-v1.0.0.json",
+    "geometryVersion": "1.0.0",
+    "pegSet": {
+      "A": {
+        "file": "assets/peg-A.png",
+        "sourceCropPixels": [
+          67,
+          31,
+          835,
+          862
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          28,
+          28
+        ],
+        "alphaBoundsThreshold": 16,
+        "anchorMethod": "alpha bounding box centred on square",
+        "sourceAsset": "assets/purple-pixel-peg-pair-transparent-v1.png",
+        "resampling": "nearest-neighbor",
+        "identity": "raspberry rook"
+      },
+      "B": {
+        "file": "assets/peg-B.png",
+        "sourceCropPixels": [
+          940,
+          19,
+          1685,
+          862
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "displaySizePixels": [
+          28,
+          28
+        ],
+        "alphaBoundsThreshold": 16,
+        "anchorMethod": "alpha bounding box centred on square",
+        "sourceAsset": "assets/purple-pixel-peg-pair-transparent-v1.png",
+        "resampling": "nearest-neighbor",
+        "identity": "purple royal knight"
+      }
+    }
+  }
+}
