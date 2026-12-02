@@ -1,0 +1,1 @@
+First-pass crops from one generated concept sheet. 19 separate PNG assets. Original generation was a contact sheet, so these are concept drafts, not final full-resolution individually generated transparent assets. Review and regenerate at higher resolution before shipping.

@@ -75,6 +75,8 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function rel(el) { var r = el.getBoundingClientRect(), f = felt.getBoundingClientRect(); return { x: r.left - f.left, y: r.top - f.top, w: r.width, h: r.height }; }
     function seatRect(seat) {
+      var anchor = typeof seat === 'string' && felt.querySelector('[data-anchor="' + seat + '"]');   // named spots, e.g. 'crib'
+      if (anchor) return rel(anchor);
       if (seat === 0) { var f = felt.getBoundingClientRect(); return { x: f.width / 2 - 30, y: f.height - 20, w: 60, h: 84 }; }
       if (seat === 'deck') { var g = felt.getBoundingClientRect(); return { x: g.width / 2 - 20, y: g.height / 2 - 28, w: 40, h: 56 }; }
       var el = felt.querySelector('.seat[data-seat="' + seat + '"] .seat-cards') || felt.querySelector('.seat[data-seat="' + seat + '"]');

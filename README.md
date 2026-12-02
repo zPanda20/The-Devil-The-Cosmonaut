@@ -8,12 +8,13 @@ Card games and puzzles at one table, played in the browser on phone (including f
 - **Pyramid** — clear the pyramid in pairs that add up to 13.
 - **Hearts** — you against three computer players; passing, moon shots, first to 100.
 - **Spades** — you and a computer partner against two; bidding, nil, bags, first to 500.
+- **Cribbage** — you against Doc on a 121-hole board; crib, pegging, the show, skunks.
 
 **The Cosmonaut (puzzles)**
 - **Cosmonaut Sudoku** — Star Battle / Queens. 330 levels from 5×5 to 12×12, three lives per level, and a daily mission.
 - **2048** — tiles in the deck's colours; the 2048 tile turns into the deck's King.
 
-Ten card decks theme the whole app. Every game pays into one shared points total, and decks unlock at point thresholds (Hellfire Pulp is the starter).
+Eleven card decks theme the whole app. Every game pays into one shared points total, and decks unlock at point thresholds (Hellfire Pulp is the starter).
 
 ## Play
 

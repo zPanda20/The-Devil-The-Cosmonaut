@@ -200,7 +200,7 @@ h2 { font-family: var(--display); font-weight: 400; font-size: calc(var(--displa
   function statList(items) {
     return '<dl class="stats">' + items.map(function (it) { return '<div><dt>' + it[0] + '</dt><dd><b>' + it[1] + '</b></dd></div>'; }).join('') + '</dl>';
   }
-  function liveGame(key, field) { var g = App.load(key); return !!(g && g.S && !g.S.over && (!field || g.S[field])); }
+  function liveGame(key, field) { var g = App.load(key), x = g && (g.S || g.G); return !!(x && !x.over && x.phase !== 'over' && (!field || x[field])); }
   function st(key) { return App.load(key) || { played: 0, wins: 0 }; }
 
   // Every game on the home screen. "soon" games show as coming soon until their page exists.
@@ -230,6 +230,11 @@ h2 { font-family: var(--display); font-weight: 400; font-size: calc(var(--displa
       art: function () { return fan([{ rank: 'A', suit: 'S' }, { rank: 'K', suit: 'S' }, { rank: '2', suit: 'S' }]); },
       stats: function () { var k = st('spades:stats:v1'); return [['Games', k.played], ['Wins', k.wins], ['Nils made', k.nils || 0]]; },
       button: function () { return liveGame('spades:game:v1') ? 'Resume game' : 'Play'; } },
+    { id: 'cribbage', side: 'devil', href: 'cribbage.html', kicker: 'Pegging', title: 'Cribbage',
+      desc: 'You against Doc, first to 121. Feed the crib, peg to 31 and count your fifteens. Skunk him for a bonus.',
+      art: function () { return fan([{ rank: '5', suit: 'H' }, { rank: 'J', suit: 'C' }, { rank: '5', suit: 'S' }]); },
+      stats: function () { var k = st('cribbage:stats:v1'); return [['Games', k.played], ['Wins', k.wins], ['Best hand', k.best || '—']]; },
+      button: function () { return liveGame('cribbage:game:v1', 'hands') ? 'Resume game' : 'Play'; } },
     { id: 'cosmo', side: 'cosmo', href: 'cosmo.html', kicker: 'Star battle', title: 'Cosmonaut Sudoku',
       desc: 'One token in every row, column and region, never touching. Three lives a level, ' + LEVELS.length + ' levels from 5×5 to 12×12.',
       art: function () { return '<div class="tok-row" aria-hidden="true">' + CE.renderToken(deck, 'K', 'H', 40) + CE.renderToken(deck, 'Q', 'S', 40) + '</div>'; },

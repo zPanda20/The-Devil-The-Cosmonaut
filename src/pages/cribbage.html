@@ -1,0 +1,82 @@
+<title>Cribbage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/*UI*/
+.seat { position: absolute; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+.seat-name { font-family: var(--ui); font-size: calc(var(--ui-size) * 0.85); letter-spacing: 1px; color: var(--text); }
+.seat.active .seat-name { color: var(--accent); }
+.seat-status { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.center-msg { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; font-size: 13px; color: var(--muted); width: min(92%, 420px); line-height: 1.45; z-index: 4; pointer-events: none; }
+.center-msg strong { color: var(--text); }
+.hit.dim { opacity: 0.45; }
+.hit.got::before { content: ""; position: absolute; left: 50%; top: -7px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--accent); }
+.tcard { position: absolute; z-index: 2; }
+.felt .hit { transition: none; }
+.scoretable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12px; }
+.scoretable th, .scoretable td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.scoretable th:first-child, .scoretable td:first-child { text-align: left; }
+.scoretable th { color: var(--muted); font-weight: 400; letter-spacing: 0.06em; }
+.scores-wrap { overflow-x: auto; }
+.cboard { width: 100%; max-width: 980px; margin-inline: auto; display: block; }
+.cboard text { font-family: var(--body); font-size: 11px; fill: var(--muted); }
+.pile-label { position: absolute; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; text-align: center; z-index: 3; }
+.count { position: absolute; font-family: var(--display); line-height: 1; color: var(--text); z-index: 3; text-align: center; }
+.count small { display: block; font-family: var(--body); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.breakdown { position: absolute; left: 50%; transform: translateX(-50%); z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 12px; color: var(--muted); width: min(92%, 300px); box-sizing: border-box; }
+.breakdown b { color: var(--text); }
+.breakdown ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.breakdown li { display: contents; }
+</style>
+
+<main class="app">
+  <header class="top">
+    <div>
+      <a class="home-link" href="index.html">‹ The Devil &amp; The Cosmonaut</a>
+      <h1>Cribbage</h1>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn primary" id="btn-act" hidden></button>
+      <button type="button" class="btn" id="btn-new">New game</button>
+      <details class="more" id="more">
+        <summary class="btn">More</summary>
+        <div class="more-panel">
+          <label class="deck-pick" for="deck"><span>Deck</span><select id="deck"></select></label>
+          <button type="button" class="btn" id="btn-quick" aria-pressed="false">Quick play off</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <p class="hud" id="hud" aria-label="Scores"></p>
+  <svg class="cboard" id="cboard" viewBox="0 0 980 68" role="img" aria-label="Cribbage board"></svg>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div>
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <p class="unlock" id="result-unlock" hidden></p>
+    </div>
+    <div class="row"><button type="button" class="btn primary" id="btn-again">New game</button><a class="btn" href="index.html">Home</a></div>
+  </section>
+
+  <div class="felt" id="felt" aria-label="Cribbage table"></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+
+  <details class="rules" id="log-box">
+    <summary>Score log</summary>
+    <div class="scores-wrap" id="log"></div>
+  </details>
+  <details class="rules">
+    <summary>How to play</summary>
+    <ul>
+      <li>You against Doc, first to 121 holes on the board. The deal alternates every hand.</li>
+      <li><b>Discard:</b> each player gets six cards and lays two face down in the <b>crib</b>, which scores for the dealer.</li>
+      <li><b>The cut:</b> a starter card is turned up. If it is a Jack, the dealer pegs 2 (his heels).</li>
+      <li><b>Pegging:</b> take turns playing cards, keeping a running count no higher than 31. Score 2 for making 15 or 31, 2 for a pair, 6 for three of a kind, 12 for four, and the length of any run (in any order) formed by the last cards played. If you cannot play, Doc continues; the last player to lay a card scores 1 for the go. Then the count starts again.</li>
+      <li><b>The show:</b> the non-dealer counts first, then the dealer, then the crib, each with the starter: 2 for each combination making 15, 2 per pair, 1 per card in runs, 4 for a flush in hand (5 with the starter; the crib needs all 5), and 1 for <b>nobs</b>, the Jack of the starter's suit.</li>
+      <li>Win before Doc reaches 91 for a <b>skunk</b> and bonus points. Tap a card to raise it, tap again to play.</li>
+    </ul>
+  </details>
+</main>

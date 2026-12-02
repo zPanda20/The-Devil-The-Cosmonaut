@@ -28,7 +28,7 @@
     { id: 'lilac-pixel', need: 12000 },
     { id: 'wanted-poster', need: 15000 }
   ];
-  var GAME_NAMES = { cosmo: 'Cosmonaut Sudoku', grip: "Devil's Grip", klondike: 'Klondike', pyramid: 'Pyramid', g2048: '2048', hearts: 'Hearts', spades: 'Spades' };
+  var GAME_NAMES = { cosmo: 'Cosmonaut Sudoku', grip: "Devil's Grip", klondike: 'Klondike', pyramid: 'Pyramid', g2048: '2048', hearts: 'Hearts', spades: 'Spades', cribbage: 'Cribbage' };
 
   // First run of the points system: convert progress made before it existed.
   function seedPoints() {
