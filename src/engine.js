@@ -115,9 +115,14 @@
     if (!url) return null;
     return '<img src="' + url + '" alt="" draggable="false" style="display:block;width:' + px + 'px;height:' + px + 'px;mix-blend-mode:' + blendOf(s) + ';' + (extra || '') + '">';
   }
+  // Face art: a one-off picture for this exact card (assets.posters['KS']), else per-suit or per-colour faces.
+  function faceUrl(A, rank, suit) {
+    if (A.posters && A.posters[rank + suit]) return A.posters[rank + suit];
+    var f = A.faces && A.faces[rank];
+    return f && (f[suit] || f[SUITS[suit].color]);
+  }
   function faceArt(s, rank, suit) {
-    var A = art(s), f = A.faces && A.faces[rank];
-    var url = f && f[SUITS[suit].color];
+    var A = art(s), url = faceUrl(A, rank, suit);
     if (!url) return null;
     return '<img src="' + url + '" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:' + blendOf(s) + '">';
   }
@@ -125,8 +130,7 @@
   // so a box of boxW x boxH shows the face rather than the middle of the picture. (cx, cy) is where the head should land;
   // `need` is the area [x0, y0, x1, y1] the image must keep covered.
   function faceArtFocused(s, rank, suit, boxW, boxH, zoom, cx, cy, need) {
-    var A = art(s), f = A.faces && A.faces[rank];
-    var url = f && f[SUITS[suit].color];
+    var A = art(s), url = faceUrl(A, rank, suit);
     if (!url) return null;
     var fp = (A.focus && A.focus[rank]) || [0.5, 0.3];
     var w = boxW * Math.max(1, zoom * (A.focusZoom || 1)), h = w * BASE_H / BASE_W;   // focusZoom: decks whose subjects are small
@@ -199,7 +203,9 @@
       'border-radius:' + (s.card.radius || 0) + 'px;background:' + s.card.bg + ';' +
       (b ? 'border:' + b + 'px solid ' + borderColour(s, ink) + ';' : '') +
       (s.card.shadow ? 'box-shadow:' + s.card.shadow + ';' : '') +
-      (s.card.extra || '') + ';color:' + ink + '">' + inner + '</div></div>';
+      (s.card.extra || '') + ';color:' + ink + '">' +
+      (art(s).frame ? '<img src="' + art(s).frame + '" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' : '') +
+      inner + '</div></div>';
   }
 
   // On picture cards with full-bleed art the index sits on a small chip of card colour so it stays readable.
@@ -249,19 +255,32 @@
           (face ? card.rank : (suitArt(s, card.suit, Math.round(width * 0.44)) || c.glyph)) + '</div></div>');
   }
 
+  // Wanted-poster layout for one-off pictures: headline, portrait, name and reward. Aces just show their picture.
+  var REWARD = { K: '$5,000', Q: '$3,000', J: '$1,000' };
+  function posterBody(s, card, c, url) {
+    var A = art(s), title = (A.titles && A.titles[card.rank + card.suit]) || '', head = s.poster || {};
+    if (card.rank === 'A') return '<img src="' + url + '" alt="" draggable="false" style="position:absolute;left:22px;right:22px;top:30px;bottom:30px;width:96px;height:140px;object-fit:contain">';
+    return '<div style="position:absolute;left:32px;right:32px;top:10px;text-align:center;font-family:' + (head.font || s.fonts.rank) + ';font-size:15px;letter-spacing:1px;line-height:1;color:' + (head.ink || c.ink) + '">WANTED</div>' +
+      '<div style="position:absolute;left:30px;right:30px;top:28px;border-top:1px solid ' + (head.ink || c.ink) + '"></div>' +
+      '<img src="' + url + '" alt="" draggable="false" style="position:absolute;left:14px;top:32px;width:112px;height:116px;object-fit:contain;object-position:50% 100%">' +
+      '<div style="position:absolute;left:28px;right:28px;top:150px;height:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:' + (head.body || 'serif') + ';font-size:7.5px;line-height:1.1;letter-spacing:0.4px;text-transform:uppercase;color:' + (head.ink || c.ink) + '">' + title + '</div>' +
+      '<div style="position:absolute;left:30px;right:30px;top:174px;text-align:center;font-family:' + (head.font || s.fonts.rank) + ';font-size:9.5px;letter-spacing:0.5px;line-height:1;color:' + c.ink + '">' + (REWARD[card.rank] || '') + ' REWARD</div>';
+  }
+
   function renderCard(card, styleId, opts) {
     opts = opts || {};
     var s = getStyle(styleId);
     var width = opts.width || BASE_W;
     var c = colourSet(s, card);
     if (isCompact(s, width)) return compactCard(s, card, c, width);
-    var v = VALUE[card.rank], body;
-    if (v <= 10) body = pips(s, card, c.glyph);
+    var v = VALUE[card.rank], body, A = art(s), poster = A.posters && A.posters[card.rank + card.suit];
+    if (poster) body = posterBody(s, card, c, poster);
+    else if (v <= 10) body = pips(s, card, c.glyph);
     else if (faceArt(s, card.rank, card.suit)) body = faceArt(s, card.rank, card.suit);
     else if (s.faces && s.faces[card.rank]) body = s.faces[card.rank](c);
     else body = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:' + s.fonts.rank + ';font-size:96px">' + card.rank + '</div>';
     var decor = s.card.decor ? s.card.decor(c) : '';
-    var chip = v > 10 && !!faceArt(s, card.rank, card.suit);
+    var chip = v > 10 && !poster && !!faceArt(s, card.rank, card.suit);
     return cardFrame(s, width, decor + body + corner(s, card, c.glyph, false, chip) + corner(s, card, c.glyph, true, chip), c.ink);
   }
 
@@ -274,7 +293,8 @@
       '<div style="position:absolute;left:0;top:0;width:' + BASE_W + 'px;height:' + BASE_H + 'px;transform:scale(' + k.toFixed(4) + ');transform-origin:0 0;box-sizing:border-box;overflow:hidden;' +
       'border-radius:' + (back.radius || 0) + 'px;background:' + back.bg + ';' +
       (back.border ? 'border:' + back.border + 'px solid ' + back.borderColor + ';' : '') +
-      (back.shadow ? 'box-shadow:' + back.shadow + ';' : '') + (back.extra || '') + '">' + s.back() + '</div></div>';
+      (back.shadow ? 'box-shadow:' + back.shadow + ';' : '') + (back.extra || '') + '">' +
+      (art(s).back ? '<img src="' + art(s).back + '" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' : s.back()) + '</div></div>';
   }
 
   // Round token cut from a face card's art (for puzzle markers). rank 'K' | 'Q' | 'J'.
@@ -998,6 +1018,51 @@
       display: LP_FONT, ui: LP_FONT, body: "VT323, 'Courier New', monospace",
       displaySize: 'clamp(22px, 4.6vw, 42px)', uiSize: '11px', bodySize: '19px',
       regionTint: { s: 55, l: 84, h0: 270, ink: '#2B2433', line: '#2B2433' }
+    }
+  });
+
+  /* ================================================================
+   * STYLE 11 · WANTED POSTER
+   * Frontier letterpress: aged newsprint, black ink and oxblood, every picture card a wanted poster.
+   * ================================================================ */
+  var WP_FONT = "Rye, 'Rockwell Extra Bold', Georgia, serif", WP_BODY = "'Special Elite', 'Courier New', monospace";
+  function wpLetter(letter, c) {
+    return '<div style="position:absolute;left:0;right:0;top:9px;text-align:center;font-family:' + WP_FONT + ';font-size:17px;color:#2A1E14">WANTED</div>' +
+      '<div style="position:absolute;left:24px;right:24px;top:34px;height:108px;border:2px solid ' + c.ink + ';display:flex;align-items:center;justify-content:center;font-family:' + WP_FONT + ';font-size:72px;color:' + c.ink + '">' + letter + '</div>';
+  }
+  registerStyle({
+    id: 'wanted-poster',
+    name: 'Wanted Poster',
+    fontsHref: 'https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap',
+    fonts: { rank: WP_FONT },
+    card: { bg: '#EAD9B5', radius: 8, border: 0,
+      decor: function () { return '<div style="position:absolute;inset:4px;border:1.5px solid #2A1E14;border-radius:5px;box-shadow:inset 0 0 0 2px #EAD9B500, inset 0 0 0 3px #2A1E1466"></div>'; } },
+    backCard: { bg: '#8E2A1E', radius: 8 },
+    corner: { x: 9, y: 7, rankSize: 22, glyphSize: 18 },
+    pip: 30, pipLarge: 38,
+    poster: { font: WP_FONT, body: WP_BODY, ink: '#2A1E14' },
+    suits: {
+      red: { ink: '#9E2A1E', wash: '#D9A48C' },
+      black: { ink: '#2A1E14', wash: '#C9B48E' }
+    },
+    faces: {
+      K: function (c) { return wpLetter('K', c); },
+      Q: function (c) { return wpLetter('Q', c); },
+      J: function (c) { return wpLetter('J', c); }
+    },
+    back: function () {
+      return '<svg viewBox="0 0 140 200" width="140" height="200" style="position:absolute;left:0;top:0" aria-hidden="true">' +
+        '<rect x="8" y="8" width="124" height="184" rx="4" fill="none" stroke="#EAD9B5" stroke-width="2"></rect>' +
+        '<circle cx="70" cy="100" r="34" fill="none" stroke="#EAD9B5" stroke-width="3" stroke-dasharray="4 3"></circle>' +
+        '<path d="M70 72 L77 92 L98 92 L81 104 L88 125 L70 112 L52 125 L59 104 L42 92 L63 92 Z" fill="#EAD9B5"></path></svg>';
+    },
+    theme: {
+      scheme: 'dark',
+      table: '#1E140D', surface: '#2A1D14', line: '#4A3424', text: '#EAD9B5', muted: '#BFA37A',
+      accent: '#B8322A', accentText: '#F3E6C8', warn: '#D9A441',
+      display: WP_FONT, ui: WP_FONT, body: WP_BODY,
+      displaySize: 'clamp(40px, 7vw, 68px)', uiSize: '17px', bodySize: '14px',
+      regionTint: { s: 34, l: 74, h0: 20, ink: '#2A1E14', line: '#2A1E14' }
     }
   });
 

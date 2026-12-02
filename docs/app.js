@@ -25,7 +25,8 @@
     { id: 'carcosa-yellow', need: 4500 },
     { id: 'ultraviolet-rite', need: 6500 },
     { id: 'toxic-halftone', need: 9000 },
-    { id: 'lilac-pixel', need: 12000 }
+    { id: 'lilac-pixel', need: 12000 },
+    { id: 'wanted-poster', need: 15000 }
   ];
   var GAME_NAMES = { cosmo: 'Cosmonaut Sudoku', grip: "Devil's Grip", klondike: 'Klondike', pyramid: 'Pyramid', g2048: '2048', hearts: 'Hearts', spades: 'Spades' };
 
