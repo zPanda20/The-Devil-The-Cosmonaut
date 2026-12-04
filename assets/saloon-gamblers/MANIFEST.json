@@ -1,0 +1,187 @@
+{
+  "collection": "Devils Grip - Saloon Gamblers Deck",
+  "included_count": 19,
+  "target_count": 21,
+  "missing": [
+    "courts/K_diamonds_banker.png",
+    "courts/J_clubs_saloon_cheat.png"
+  ],
+  "notes": [
+    "Two generated portraits could not be located as distinct preserved files; their original filenames appear to have been reused by later renders.",
+    "These are the available generated files, not cleaned or standardized exports. Some images may contain checkerboard pixels or opaque backgrounds despite transparency requests.",
+    "Some renders diverge from the approved historical character prompts; review before game integration."
+  ],
+  "assets": [
+    {
+      "path": "courts/K_spades_riverboat_captain.png",
+      "source_file": "a_detailed_vintage_engraved_style_illustration_of.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "courts/Q_spades_midnight_dealer.png",
+      "source_file": "a_detailed_vintage_engravings_illustration_style_p.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "courts/J_spades_house_enforcer.png",
+      "source_file": "a_detailed_engraved_illustrated_vintage_victorian.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "courts/K_hearts_saloon_proprietor.png",
+      "source_file": "a_detailed_illustration_engraving_style_portrait_o.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "courts/Q_hearts_star_chanteuse.png",
+      "source_file": "a_detailed_vintage_engraved_illustration_style_po.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "courts/J_hearts_charming_gambler.png",
+      "source_file": "a_detailed_vintage_engraved_illustration_on_transp.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "courts/Q_diamonds_velvet_card_queen.png",
+      "source_file": "a_highly_detailed_engraved_vintage_illustration_po.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "courts/J_diamonds_riverboat_cardsharp.png",
+      "source_file": "a_detailed_vintage_engraved_illustration_portrait.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "courts/K_clubs_whiskey_baron.png",
+      "source_file": "engraved_whiskey_saloon_magnate.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "courts/Q_clubs_faro_table_widow.png",
+      "source_file": "regal_emerald_cardsharp_cutout.png",
+      "dimensions": [
+        1024,
+        1535
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "suits/heart_velvet.png",
+      "source_file": "a_detailed_isolated_emblem_style_illustration_on_a.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "suits/diamond_gilded.png",
+      "source_file": "a_detailed_ornamental_playing_card_style_diamond_e.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "suits/club_brass_filigree.png",
+      "source_file": "a_detailed_ornate_club_clubs_suit_emblem_on_tran.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "suits/spade_imperial.png",
+      "source_file": "a_detailed_standalone_ornate_spade_emblem_on_a_tra.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "hero/ace_spades_house_always_wins.png",
+      "source_file": "ornate_riverboat_casino_spade_emblem.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "frames/ornate_court_frame.png",
+      "source_file": "ornate_victorian_emerald_card_frame.png",
+      "dimensions": [
+        1060,
+        1484
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "frames/minimal_pip_frame.png",
+      "source_file": "a_decorative_playing_card_style_background_frame.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "frames/victorian_ornament_pack.png",
+      "source_file": "victorian_gold_and_emerald_filigree_ornaments.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "backs/riverboat_grand_salon.png",
+      "source_file": "victorian_riverboat_playing_card_back.png",
+      "dimensions": [
+        1060,
+        1484
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}

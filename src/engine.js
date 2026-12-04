@@ -259,6 +259,13 @@
   var REWARD = { K: '$5,000', Q: '$3,000', J: '$1,000' };
   function posterBody(s, card, c, url) {
     var A = art(s), title = (A.titles && A.titles[card.rank + card.suit]) || '', head = s.poster || {};
+    if (A.courtMode === 'framed' && card.rank !== 'A') {
+      // Portrait inside an ornate court frame, the character's name in the lower cartouche.
+      return '<div style="position:absolute;left:12px;top:14px;width:116px;height:172px;background:' + (head.velvet || '#16301F') + ';overflow:hidden;border-radius:3px">' +
+          '<img src="' + url + '" alt="" draggable="false" style="position:absolute;left:0;top:10px;width:116px;height:162px;max-width:none;object-fit:cover;object-position:50% 0"></div>' +
+        (A.courtFrame ? '<img src="' + A.courtFrame + '" alt="" draggable="false" style="position:absolute;inset:0;width:140px;height:200px;max-width:none">' : '') +
+        '<div style="position:absolute;left:36px;right:36px;top:178px;height:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:' + (head.body || 'serif') + ';font-size:6px;line-height:1;letter-spacing:0.5px;text-transform:uppercase;color:' + (head.plate || '#E9D29A') + ';background:' + (head.velvet || '#16301F') + ';border-radius:7px;white-space:nowrap;overflow:hidden">' + title.replace(/^The /, '') + '</div>';
+    }
     if (card.rank === 'A') return '<img src="' + url + '" alt="" draggable="false" style="position:absolute;left:22px;right:22px;top:30px;bottom:30px;width:96px;height:140px;object-fit:contain">';
     return '<div style="position:absolute;left:32px;right:32px;top:10px;text-align:center;font-family:' + (head.font || s.fonts.rank) + ';font-size:15px;letter-spacing:1px;line-height:1;color:' + (head.ink || c.ink) + '">WANTED</div>' +
       '<div style="position:absolute;left:30px;right:30px;top:28px;border-top:1px solid ' + (head.ink || c.ink) + '"></div>' +
@@ -280,7 +287,7 @@
     else if (s.faces && s.faces[card.rank]) body = s.faces[card.rank](c);
     else body = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:' + s.fonts.rank + ';font-size:96px">' + card.rank + '</div>';
     var decor = s.card.decor ? s.card.decor(c) : '';
-    var chip = v > 10 && !poster && !!faceArt(s, card.rank, card.suit);
+    var chip = s.chipAll || (v > 10 && (poster ? A.courtMode === 'framed' : !!faceArt(s, card.rank, card.suit)));   // chipAll: corner art behind every index
     return cardFrame(s, width, decor + body + corner(s, card, c.glyph, false, chip) + corner(s, card, c.glyph, true, chip), c.ink);
   }
 
@@ -1063,6 +1070,47 @@
       display: WP_FONT, ui: WP_FONT, body: WP_BODY,
       displaySize: 'clamp(40px, 7vw, 68px)', uiSize: '17px', bodySize: '14px',
       regionTint: { s: 34, l: 74, h0: 20, ink: '#2A1E14', line: '#2A1E14' }
+    }
+  });
+
+  /* ================================================================
+   * STYLE 12 · SALOON GAMBLERS
+   * 1880s riverboat salon: cream card stock, green velvet, brass and oxblood, engraved portraits in gilt frames.
+   * ================================================================ */
+  var SG_FONT = "'Playfair Display SC', 'Playfair Display', Georgia, serif", SG_BODY = "'IM Fell English', Georgia, serif";
+  registerStyle({
+    id: 'saloon-gamblers',
+    name: 'Saloon Gamblers',
+    chipAll: true,
+    fontsHref: 'https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700&family=IM+Fell+English&display=swap',
+    fonts: { rank: SG_FONT, rankWeight: 700 },
+    card: { bg: '#F1E4C6', radius: 8, border: 0 },
+    backCard: { bg: '#16301F', radius: 8 },
+    corner: { x: 9, y: 7, rankSize: 22, glyphSize: 18 },
+    pip: 30, pipLarge: 38,
+    poster: { body: SG_BODY, velvet: '#16301F', plate: '#E9D29A' },
+    suits: {
+      red: { ink: '#8E1B22', wash: '#D9A48C' },
+      black: { ink: '#1F2A22', wash: '#BFB08A' }
+    },
+    faces: {
+      K: function (c) { return '<div style="position:absolute;inset:30px 26px;border:2px solid ' + c.ink + ';display:flex;align-items:center;justify-content:center;font-family:' + SG_FONT + ';font-size:64px;color:' + c.ink + '">K</div>'; },
+      Q: function (c) { return '<div style="position:absolute;inset:30px 26px;border:2px solid ' + c.ink + ';display:flex;align-items:center;justify-content:center;font-family:' + SG_FONT + ';font-size:64px;color:' + c.ink + '">Q</div>'; },
+      J: function (c) { return '<div style="position:absolute;inset:30px 26px;border:2px solid ' + c.ink + ';display:flex;align-items:center;justify-content:center;font-family:' + SG_FONT + ';font-size:64px;color:' + c.ink + '">J</div>'; }
+    },
+    back: function () {
+      return '<svg viewBox="0 0 140 200" width="140" height="200" style="position:absolute;left:0;top:0" aria-hidden="true">' +
+        '<rect x="7" y="7" width="126" height="186" rx="5" fill="none" stroke="#C9A24A" stroke-width="2"></rect>' +
+        '<rect x="13" y="13" width="114" height="174" rx="3" fill="none" stroke="#C9A24A" stroke-width="0.8"></rect>' +
+        '<circle cx="70" cy="100" r="26" fill="none" stroke="#C9A24A" stroke-width="2"></circle></svg>';
+    },
+    theme: {
+      scheme: 'dark',
+      table: '#0F2418', surface: '#173323', line: '#2F5039', text: '#F1E4C6', muted: '#C2B48E',
+      accent: '#C9A24A', accentText: '#1A1208', warn: '#B8433B',
+      display: SG_FONT, ui: SG_FONT, body: SG_BODY,
+      displaySize: 'clamp(40px, 7vw, 66px)', uiSize: '17px', bodySize: '15px',
+      regionTint: { s: 32, l: 72, h0: 40, ink: '#1F2A22', line: '#1F2A22' }
     }
   });
 

@@ -14,7 +14,7 @@ Card games and puzzles at one table, played in the browser on phone (including f
 - **Cosmonaut Sudoku** — Star Battle / Queens. 330 levels from 5×5 to 12×12, three lives per level, and a daily mission.
 - **2048** — tiles in the deck's colours; the 2048 tile turns into the deck's King.
 
-Eleven card decks theme the whole app. Every game pays into one shared points total, and decks unlock at point thresholds (Hellfire Pulp is the starter).
+Twelve card decks theme the whole app. Every game pays into one shared points total, and decks unlock at point thresholds (Hellfire Pulp is the starter).
 
 ## Play
 
